@@ -1,0 +1,11 @@
+const express = require('express')
+const sdk = require('./sdk')
+sdk.init({ service: 'notification-service' })
+const app = express()
+app.use(express.json())
+app.use(sdk.middleware())
+app.post('/notify', (req, res) => {
+  if (Math.random() < 0.05) return res.status(500).json({ error: 'SMTP failed' })
+  res.json({ sent: true })
+})
+app.listen(3005, () => console.log('notification-service :3005'))

@@ -1,0 +1,12 @@
+const express = require('express')
+const sdk = require('./sdk')
+sdk.init({ service: 'payment-service' })
+const app = express()
+app.use(express.json())
+app.use(sdk.middleware())
+app.post('/charge', async (req, res) => {
+  if (Math.random() < 0.15) await new Promise(r => setTimeout(r, 2500))
+  if (Math.random() < 0.1) return res.status(500).json({ error: 'Declined' })
+  res.json({ charged: true, txId: 'TX-' + Date.now() })
+})
+app.listen(3004, () => console.log('payment-service :3004'))

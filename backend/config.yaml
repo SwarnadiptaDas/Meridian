@@ -1,0 +1,10 @@
+server:
+  port: 8080
+  data_dir: "./data"
+anomaly:
+  ewma_alpha: 0.1
+  zscore_threshold: 3.0
+  cooldown_seconds: 60
+  webhook_url: ""
+trace:
+  completion_timeout_seconds: 2

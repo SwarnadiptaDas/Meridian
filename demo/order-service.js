@@ -1,0 +1,11 @@
+const express = require('express')
+const sdk = require('./sdk')
+sdk.init({ service: 'order-service' })
+const app = express()
+app.use(express.json())
+app.use(sdk.middleware())
+app.post('/order', (req, res) => {
+  if (Math.random() < 0.1) return res.status(500).json({ error: 'Write failed' })
+  res.json({ orderId: 'ORD-' + Math.random().toString(36).substr(2,9).toUpperCase() })
+})
+app.listen(3003, () => console.log('order-service :3003'))

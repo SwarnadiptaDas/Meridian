@@ -1,0 +1,11 @@
+const express = require('express')
+const sdk = require('./sdk')
+sdk.init({ service: 'user-service' })
+const app = express()
+app.use(express.json())
+app.use(sdk.middleware())
+app.get('/user/:id', (req, res) => {
+  if (Math.random() < 0.1) return res.status(500).json({ error: 'DB timeout' })
+  res.json({ id: req.params.id, name: 'Demo User' })
+})
+app.listen(3002, () => console.log('user-service :3002'))
